@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "qICqPt8m_Zp9P8hqcTGnK"
@@ -54,3 +53,9 @@ id = "QU8xhT-npBJnrTzYu9-Br"
 uri = "file://artifacts/tse-site/src/assets/case-biolab.png"
 type = "image"
 title = "Pharma batch reactor case"
+
+[[outputs]]
+id = "HsI6Je-LGvUKEAEbe4s4n"
+uri = "file://attached_assets/stock_images/stock_image.jpg"
+type = "image"
+title = "Case Biolab"

@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
-  Menu, X, Settings, Zap, Wrench, FileCode2, 
-  Activity, Factory, Bot, ShieldCheck, ChevronRight,
+  Menu, X, Cpu, LayoutGrid, Cable, Ruler, BarChart3, 
+  FlaskConical, Bot, Headset, ChevronRight,
   ChevronDown, X as XIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,15 +12,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
 // Images
-import heroImg from "../assets/hero.png";
-import sectorFoodImg from "../assets/sector-food.png";
-import sectorPharmaImg from "../assets/sector-pharma.png";
-import sectorCosmeticsImg from "../assets/sector-cosmetics.png";
-import sectorAgroImg from "../assets/sector-agro.png";
-import sectorIndustryImg from "../assets/sector-industry.png";
-import caseCargillImg from "../assets/case-cargill.png";
-import caseNestleImg from "../assets/case-nestle.png";
-import caseBiolabImg from "../assets/case-biolab.png";
+import heroImg from "../assets/hero-real.jpg";
+import sectorFoodImg from "../assets/sectorFood-real.jpg";
+import sectorPharmaImg from "../assets/sectorPharma-real.jpg";
+import sectorCosmeticsImg from "../assets/sectorCosmetics-real.jpg";
+import sectorAgroImg from "../assets/sectorAgro-real.jpg";
+import sectorIndustryImg from "../assets/sectorIndustry-real.jpg";
+import caseCargillImg from "../assets/caseCargill-real.jpg";
+import caseNestleImg from "../assets/caseNestle-real.jpg";
+import caseBiolabImg from "../assets/caseBiolab-real.jpg";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -123,22 +123,22 @@ export default function Home() {
   };
 
   const solutions = [
-    { id: 0, icon: <Settings className="h-10 w-10" />, title: "Automação Industrial", desc: "Controle de processos contínuos e discretos com precisão absoluta.", fullDesc: "Projetamos arquiteturas de controle abertas e escaláveis, utilizando CLPs e SDCDs de ponta. Nossa engenharia garante que cada malha de controle responda com a precisão exigida por processos críticos.", benefits: ["Redução de variabilidade do processo", "Maior disponibilidade da planta", "Rastreabilidade completa"], tag: "Controle de Processo" },
-    { id: 1, icon: <Zap className="h-10 w-10" />, title: "Painéis Elétricos", desc: "Projeto e montagem de painéis de força, controle e automação com certificação.", fullDesc: "Centro de montagem próprio com rigorosos testes de qualidade (TAF/TAI). Montamos CCMs, painéis de automação, remotas e quadros de distribuição em conformidade com as normas NBR IEC.", benefits: ["Certificação NBR IEC 61439", "Testes de isolação e funcionalidade", "Documentação AS-BUILT precisa"], tag: "Infraestrutura" },
-    { id: 2, icon: <Wrench className="h-10 w-10" />, title: "Montagem Elétrica", desc: "Infraestrutura industrial completa e comissionamento de campo.", fullDesc: "Equipes de campo altamente treinadas para execução de infraestrutura, lançamento de cabos, testes de malha e start-up. Atuamos em paradas programadas com planejamento minucioso para minimizar o tempo de máquina parada.", benefits: ["Gestão de segurança SMS rigorosa", "Equipes certificadas (NR-10, etc)", "Comissionamento estruturado"], tag: "Campo" },
-    { id: 3, icon: <FileCode2 className="h-10 w-10" />, title: "Projetos de Engenharia", desc: "Concepção básica e detalhada para sistemas elétricos e de controle.", fullDesc: "Da viabilidade ao detalhamento executivo, desenvolvemos diagramas unifilares, trifilares, matrizes de causa e efeito, e memoriais descritivos que balizam o sucesso da implementação.", benefits: ["Engenharia conceitual e detalhada", "Especificação de instrumentação", "Estudos de seletividade e curto-circuito"], tag: "Consultoria" },
-    { id: 4, icon: <Activity className="h-10 w-10" />, title: "MES & OEE", desc: "Inteligência de manufatura para visibilidade e eficiência em tempo real.", fullDesc: "Conectamos o chão de fábrica ao ERP corporativo. Implementamos sistemas MES para controle de ordens de produção, apontamento automático, gestão de qualidade e cálculo de OEE em tempo real.", benefits: ["Integração nativa IT/OT", "Eliminação de apontamentos manuais", "Visibilidade global de perdas"], tag: "Indústria 4.0" },
-    { id: 5, icon: <Factory className="h-10 w-10" />, title: "CIP & Bateladas", desc: "Sistemas complexos de preparo e higienização seguindo normas S88/S95.", fullDesc: "Especialistas em processos que exigem alta repetibilidade e sanitização. Desenvolvemos lógicas de batelada (ISA-S88) modulares e sistemas de Cleaning In Place (CIP) validados e seguros.", benefits: ["Aderência às normas ISA-S88", "Otimização de tempo e recursos do CIP", "Validação e conformidade (21 CFR Part 11)"], tag: "Processo" },
+    { id: 0, icon: <Cpu className="h-10 w-10" />, title: "Automação Industrial", desc: "Controle de processos contínuos e discretos com precisão absoluta.", fullDesc: "Projetamos arquiteturas de controle abertas e escaláveis, utilizando CLPs e SDCDs de ponta. Nossa engenharia garante que cada malha de controle responda com a precisão exigida por processos críticos.", benefits: ["Redução de variabilidade do processo", "Maior disponibilidade da planta", "Rastreabilidade completa"], tag: "Controle de Processo" },
+    { id: 1, icon: <LayoutGrid className="h-10 w-10" />, title: "Painéis Elétricos", desc: "Projeto e montagem de painéis de força, controle e automação com certificação.", fullDesc: "Centro de montagem próprio com rigorosos testes de qualidade (TAF/TAI). Montamos CCMs, painéis de automação, remotas e quadros de distribuição em conformidade com as normas NBR IEC.", benefits: ["Certificação NBR IEC 61439", "Testes de isolação e funcionalidade", "Documentação AS-BUILT precisa"], tag: "Infraestrutura" },
+    { id: 2, icon: <Cable className="h-10 w-10" />, title: "Montagem Elétrica", desc: "Infraestrutura industrial completa e comissionamento de campo.", fullDesc: "Equipes de campo altamente treinadas para execução de infraestrutura, lançamento de cabos, testes de malha e start-up. Atuamos em paradas programadas com planejamento minucioso para minimizar o tempo de máquina parada.", benefits: ["Gestão de segurança SMS rigorosa", "Equipes certificadas (NR-10, etc)", "Comissionamento estruturado"], tag: "Campo" },
+    { id: 3, icon: <Ruler className="h-10 w-10" />, title: "Projetos de Engenharia", desc: "Concepção básica e detalhada para sistemas elétricos e de controle.", fullDesc: "Da viabilidade ao detalhamento executivo, desenvolvemos diagramas unifilares, trifilares, matrizes de causa e efeito, e memoriais descritivos que balizam o sucesso da implementação.", benefits: ["Engenharia conceitual e detalhada", "Especificação de instrumentação", "Estudos de seletividade e curto-circuito"], tag: "Consultoria" },
+    { id: 4, icon: <BarChart3 className="h-10 w-10" />, title: "MES & OEE", desc: "Inteligência de manufatura para visibilidade e eficiência em tempo real.", fullDesc: "Conectamos o chão de fábrica ao ERP corporativo. Implementamos sistemas MES para controle de ordens de produção, apontamento automático, gestão de qualidade e cálculo de OEE em tempo real.", benefits: ["Integração nativa IT/OT", "Eliminação de apontamentos manuais", "Visibilidade global de perdas"], tag: "Indústria 4.0" },
+    { id: 5, icon: <FlaskConical className="h-10 w-10" />, title: "CIP & Bateladas", desc: "Sistemas complexos de preparo e higienização seguindo normas S88/S95.", fullDesc: "Especialistas em processos que exigem alta repetibilidade e sanitização. Desenvolvemos lógicas de batelada (ISA-S88) modulares e sistemas de Cleaning In Place (CIP) validados e seguros.", benefits: ["Aderência às normas ISA-S88", "Otimização de tempo e recursos do CIP", "Validação e conformidade (21 CFR Part 11)"], tag: "Processo" },
     { id: 6, icon: <Bot className="h-10 w-10" />, title: "Robôs Autônomos", desc: "Integração de robótica avançada para logística interna e produção.", fullDesc: "Aplicações de robótica industrial para paletização, manipulação e sistemas AGV/AMR para logística intralogística, eliminando gargalos e aumentando a segurança nas operações de movimentação de carga.", benefits: ["Sistemas AGV e AMR", "Células robotizadas seguras", "Ganhos expressivos de produtividade"], tag: "Robótica" },
-    { id: 7, icon: <ShieldCheck className="h-10 w-10" />, title: "Assistência Técnica", desc: "Suporte especializado 24/7 para minimizar paradas não programadas.", fullDesc: "Contratos de manutenção preventiva e corretiva com SLAs agressivos. Contamos com plantão técnico 24/7 e acesso remoto seguro para diagnósticos instantâneos e intervenções rápidas.", benefits: ["SLA de atendimento garantido", "Acesso remoto VPN industrial", "Manutenção preventiva inteligente"], tag: "Serviços" }
+    { id: 7, icon: <Headset className="h-10 w-10" />, title: "Assistência Técnica", desc: "Suporte especializado 24/7 para minimizar paradas não programadas.", fullDesc: "Contratos de manutenção preventiva e corretiva com SLAs agressivos. Contamos com plantão técnico 24/7 e acesso remoto seguro para diagnósticos instantâneos e intervenções rápidas.", benefits: ["SLA de atendimento garantido", "Acesso remoto VPN industrial", "Manutenção preventiva inteligente"], tag: "Serviços" }
   ];
 
   const sectors = [
-    { title: "Alimentos", img: sectorFoodImg, desc: "Sistemas CIP, bateladas e higienização automatizada para plantas de alimentos e bebidas." },
-    { title: "Farmacêutico", img: sectorPharmaImg, desc: "Soluções validadas (21 CFR Part 11), controle rigoroso de variáveis e ambientes limpos." },
-    { title: "Cosméticos", img: sectorCosmeticsImg, desc: "Controle de receitas, envase e automação de linhas contínuas para indústria de cuidados pessoais." },
-    { title: "Agroindústria", img: sectorAgroImg, desc: "Automação para processamento de grãos, usinas de açúcar, álcool e fertilizantes." },
-    { title: "Indústria Geral", img: sectorIndustryImg, desc: "Painéis de força, infraestrutura elétrica e automação discreta para manufatura em geral." }
+    { title: "Alimentos", img: sectorFoodImg, desc: "Clientes: Heineken, Unilever, Nestlé, Mondelez, Lesaffre" },
+    { title: "Farmacêutico", img: sectorPharmaImg, desc: "Clientes: Biolab, e outros grupos farmacêuticos nacionais" },
+    { title: "Cosméticos", img: sectorCosmeticsImg, desc: "Clientes: Unilever e indústrias de higiene e beleza" },
+    { title: "Agroindústria", img: sectorAgroImg, desc: "Clientes: Cargill, Bunge, ADM, Rousselot" },
+    { title: "Indústria Geral", img: sectorIndustryImg, desc: "Clientes: diversos setores industriais" }
   ];
 
   const cases = [
@@ -171,6 +171,26 @@ export default function Home() {
       tags: ["Sistemas CIP", "GMP", "Validação"],
       solutions: ["Lógicas de Higienização (CIP/SIP)", "Documentação de Validação", "Painéis Inox Sanitários", "Instrumentação Analítica"],
       impact: "Conformidade imediata em auditorias regulatórias (ANVISA) e redução do tempo de ciclo de limpeza entre lotes."
+    },
+    {
+      id: 3,
+      img: sectorFoodImg,
+      client: "Heineken Brasil",
+      previewDesc: "Projeto de modernização e integração de sistemas de controle nas linhas de envase.",
+      fullDesc: "A TSE entregou a engenharia elétrica e de automação para as linhas de alta velocidade, com implementação de sistemas de visão e controle de qualidade em processo.",
+      tags: ["Envase", "Controle de Qualidade", "Alta Velocidade"],
+      solutions: ["Engenharia Elétrica", "Automação de Linha", "Sistemas de Visão", "Comissionamento"],
+      impact: "Aumento da disponibilidade das linhas de envase com redução de paradas por falha elétrica e de controle."
+    },
+    {
+      id: 4,
+      img: sectorAgroImg,
+      client: "Bunge Alimentos",
+      previewDesc: "Automação e infraestrutura elétrica para unidade de processamento de óleos vegetais.",
+      fullDesc: "A TSE foi responsável pela modernização do sistema de controle distribuído e integração com sistemas corporativos.",
+      tags: ["Processamento", "SDCD", "Integração"],
+      solutions: ["SDCD", "Redes Industriais", "Painéis de Força", "Integração MES/ERP"],
+      impact: "Melhoria da estabilidade operacional e redução de consumo de energia na unidade processadora."
     }
   ];
 
@@ -207,6 +227,7 @@ export default function Home() {
               <button onClick={() => scrollTo('inicio')} className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Início</button>
               <button onClick={() => scrollTo('solucoes')} className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Soluções</button>
               <button onClick={() => scrollTo('setores')} className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Setores</button>
+              <button onClick={() => scrollTo('clientes')} className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Clientes</button>
               <button onClick={() => scrollTo('cases')} className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Cases</button>
               <button onClick={() => scrollTo('parceiros')} className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Parceiros</button>
               <Link href="/quem-somos" className="text-gray-300 hover:text-white text-sm font-medium tracking-wide transition-colors">Quem Somos</Link>
@@ -242,6 +263,7 @@ export default function Home() {
                 <button onClick={() => scrollTo('inicio')} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold">Início</button>
                 <button onClick={() => scrollTo('solucoes')} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold">Soluções</button>
                 <button onClick={() => scrollTo('setores')} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold">Setores</button>
+                <button onClick={() => scrollTo('clientes')} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold">Clientes</button>
                 <button onClick={() => scrollTo('cases')} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold">Cases</button>
                 <button onClick={() => scrollTo('parceiros')} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold">Parceiros</button>
                 <Link href="/quem-somos" onClick={() => setIsMobileMenuOpen(false)} className="text-left px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 uppercase tracking-wider text-xs font-semibold block">Quem Somos</Link>
@@ -294,7 +316,7 @@ export default function Home() {
               variants={fadeInUp}
               className="text-lg text-gray-300 mb-12 max-w-2xl leading-relaxed font-light"
             >
-              Rigor técnico europeu adaptado à realidade industrial brasileira. Projetamos e integramos infraestrutura elétrica, SDCDs, redes complexas e sistemas de chão de fábrica.
+              Desde 1990, a TSE projeta, executa e mantém sistemas de automação industrial, painéis elétricos e infraestrutura elétrica para as maiores plantas do Brasil. Do projeto ao comissionamento, do campo ao software.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
               <Button 
@@ -319,14 +341,15 @@ export default function Home() {
       {/* Numbers */}
       <section className="bg-[#001416] py-16 relative z-20 border-b border-[#336633]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 divide-x-0 md:divide-x divide-[#336633]/30">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-y-12 divide-x-0 md:divide-x divide-[#336633]/30">
             <AnimatedCounter value={34} label="Anos de Experiência" />
             <AnimatedCounter value={200} label="Projetos Entregues" />
             <AnimatedCounter value={50} label="Clientes Ativos" />
             <div className="text-center px-4 flex flex-col items-center justify-center">
-              <div className="text-5xl md:text-6xl font-heading font-bold text-white mb-2 tracking-tighter">BR</div>
-              <div className="text-[#018812] font-medium text-xs md:text-sm uppercase tracking-widest">Presença Nacional</div>
+              <div className="text-5xl md:text-6xl font-heading font-bold text-white mb-2 tracking-tighter">GO + SP</div>
+              <div className="text-[#018812] font-medium text-xs md:text-sm uppercase tracking-widest">Unidades</div>
             </div>
+            <AnimatedCounter value={700} label="Profissionais" />
           </div>
         </div>
       </section>
@@ -601,7 +624,7 @@ export default function Home() {
                     <ul className="space-y-3">
                       {modalCase.solutions.map((sol: string, idx: number) => (
                         <li key={idx} className="flex items-start text-sm text-gray-600">
-                          <Settings className="w-4 h-4 text-[#018812] mr-2 shrink-0 mt-0.5" />
+                          <Cpu className="w-4 h-4 text-[#018812] mr-2 shrink-0 mt-0.5" />
                           <span>{sol}</span>
                         </li>
                       ))}
@@ -613,6 +636,82 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Clientes */}
+      <section id="clientes" className="py-24 bg-white overflow-hidden border-t border-gray-200">
+        <style>
+          {`
+            @keyframes scroll {
+              0% { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+            }
+            @keyframes scroll-reverse {
+              0% { transform: translateX(-50%); }
+              100% { transform: translateX(0); }
+            }
+            .animate-scroll {
+              animation: scroll 40s linear infinite;
+              width: max-content;
+            }
+            .animate-scroll-reverse {
+              animation: scroll-reverse 40s linear infinite;
+              width: max-content;
+            }
+            .client-name {
+              font-family: 'Montserrat', sans-serif;
+              font-weight: 700;
+              color: #001E21;
+              padding: 0 2rem;
+            }
+            .client-separator {
+              color: #018812;
+            }
+          `}
+        </style>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
+          <h2 className="text-3xl md:text-5xl font-heading font-bold text-[#001E21] tracking-tight mb-4">Referências que validam nossa expertise.</h2>
+          <p className="text-lg text-gray-500 font-light">Parceiros de longo prazo nas maiores operações industriais do Brasil.</p>
+        </div>
+        
+        <div className="w-full overflow-hidden flex flex-col gap-12 relative">
+          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white to-transparent z-10"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white to-transparent z-10"></div>
+          
+          <div className="animate-scroll flex items-center text-2xl md:text-3xl">
+            {["Cargill", "Heineken", "Unilever", "Nestlé", "Bunge", "ADM do Brasil"].map((client, idx) => (
+              <span key={`line1-1-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                <span className="client-separator">·</span>
+              </span>
+            ))}
+            {["Cargill", "Heineken", "Unilever", "Nestlé", "Bunge", "ADM do Brasil"].map((client, idx) => (
+              <span key={`line1-2-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                {idx !== 5 && <span className="client-separator">·</span>}
+              </span>
+            ))}
+          </div>
+
+          <div className="animate-scroll-reverse flex items-center text-2xl md:text-3xl">
+            {["Rousselot", "Biolab", "Lesaffre", "Mondelez", "Klabin", "BRF"].map((client, idx) => (
+              <span key={`line2-1-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                <span className="client-separator">|</span>
+              </span>
+            ))}
+            {["Rousselot", "Biolab", "Lesaffre", "Mondelez", "Klabin", "BRF"].map((client, idx) => (
+              <span key={`line2-2-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                {idx !== 5 && <span className="client-separator">|</span>}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="text-center mt-16">
+          <p className="text-sm font-medium text-gray-500 uppercase tracking-widest">E outros 40+ clientes em setores de alimentos, farmacêutico, cosméticos e agroindústria.</p>
+        </div>
+      </section>
 
       {/* Parceiros */}
       <section id="parceiros" className="py-20 bg-[#001416]">
@@ -695,6 +794,9 @@ export default function Home() {
             alt="TSE" 
             className="h-6 opacity-50 mb-4 md:mb-0 grayscale"
           />
+          <p className="text-xs text-gray-500 font-mono tracking-tight mb-2 md:mb-0">
+            Goiânia, GO | São Paulo, SP
+          </p>
           <p className="text-xs text-gray-500 font-mono tracking-tight">
             © {new Date().getFullYear()} TSE Energia e Automação. Todos os direitos reservados.
           </p>

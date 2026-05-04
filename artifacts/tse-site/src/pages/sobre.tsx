@@ -40,7 +40,7 @@ export default function Sobre() {
   const mvv = [
     { title: "Missão", icon: <Target className="w-8 h-8 text-[#018812]" />, desc: "Prover soluções de engenharia industrial com rigor técnico e comprometimento, elevando a produtividade e segurança das operações de nossos clientes." },
     { title: "Visão", icon: <Zap className="w-8 h-8 text-[#018812]" />, desc: "Ser a empresa de automação industrial mais confiável do Brasil, reconhecida pela excelência técnica e pela solidez das relações com clientes e parceiros." },
-    { title: "Valores", icon: <Shield className="w-8 h-8 text-[#018812]" />, desc: "Ética irrestrita, rigor técnico europeu, inovação responsável e parceria focada no longo prazo industrial." },
+    { title: "Valores", icon: <Shield className="w-8 h-8 text-[#018812]" />, desc: "Ética no trato, comprometimento com prazo e resultado, excelência técnica em campo, e relações de longo prazo com nossos clientes." },
   ];
 
   return (
@@ -231,10 +231,10 @@ export default function Sobre() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: <Network />, num: "15+", title: "Engenharia de Automação", desc: "Especialistas em CLPs, SDCDs e SCADAs multimarca." },
-              { icon: <Zap />, num: "20+", title: "Projetos Elétricos", desc: "Projetistas de força, controle e dimensionamento de painéis." },
-              { icon: <MonitorDot />, num: "10+", title: "Software Industrial", desc: "Desenvolvedores focados em MES, PIMS e bancos de dados industriais." },
-              { icon: <Users />, num: "40+", title: "Suporte e Campo", desc: "Técnicos de montagem, comissionamento e assistência 24/7." }
+              { icon: <Network />, num: "80+", title: "Engenharia de Automação", desc: "Especialistas em CLPs, SDCDs e SCADAs multimarca." },
+              { icon: <Zap />, num: "120+", title: "Projetos Elétricos", desc: "Projetistas de força, controle e dimensionamento de painéis." },
+              { icon: <MonitorDot />, num: "60+", title: "Software Industrial", desc: "Desenvolvedores focados em MES, PIMS e bancos de dados industriais." },
+              { icon: <Users />, num: "400+", title: "Suporte e Campo", desc: "Técnicos de montagem, comissionamento e assistência 24/7." }
             ].map((area, idx) => (
               <div key={idx} className="bg-[#001416] p-8 border border-[#336633]/30 hover:border-[#018812] hover:-translate-y-2 transition-all duration-300">
                 <div className="text-[#018812] mb-6">
@@ -275,6 +275,9 @@ export default function Sobre() {
             alt="TSE" 
             className="h-6 opacity-50 mb-4 md:mb-0 grayscale"
           />
+          <p className="text-xs text-gray-500 font-mono tracking-tight mb-2 md:mb-0">
+            Goiânia, GO | São Paulo, SP
+          </p>
           <p className="text-xs text-gray-500 font-mono tracking-tight">
             © {new Date().getFullYear()} TSE Energia e Automação. Todos os direitos reservados.
           </p>
