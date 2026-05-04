@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "qICqPt8m_Zp9P8hqcTGnK"
+uri = "file://artifacts/tse-site/src/assets/hero.png"
+type = "image"
+title = "Hero industrial interior"
+
+[[generated]]
+id = "A5dwVeAU8506pN8xmxLmB"
+uri = "file://artifacts/tse-site/src/assets/sector-food.png"
+type = "image"
+title = "Food factory sector"
+
+[[generated]]
+id = "p4ZoX2d8w2BAzE4MiR7eZ"
+uri = "file://artifacts/tse-site/src/assets/sector-pharma.png"
+type = "image"
+title = "Pharma cleanroom sector"
+
+[[generated]]
+id = "Vwc6Vi-6x1aF8i8mgblsD"
+uri = "file://artifacts/tse-site/src/assets/sector-cosmetics.png"
+type = "image"
+title = "Cosmetics factory sector"
+
+[[generated]]
+id = "opwyI6nCobfZof864tc3y"
+uri = "file://artifacts/tse-site/src/assets/sector-agro.png"
+type = "image"
+title = "Agro industrial sector"
+
+[[generated]]
+id = "KpNpZmrTXHJpCG0at81or"
+uri = "file://artifacts/tse-site/src/assets/sector-industry.png"
+type = "image"
+title = "Generic industry sector"
+
+[[generated]]
+id = "Fx6EePMy0XcgtxAzCwnhC"
+uri = "file://artifacts/tse-site/src/assets/case-cargill.png"
+type = "image"
+title = "Soy processing plant case"
+
+[[generated]]
+id = "EhP8qSbrPf20DAMP7nQ_E"
+uri = "file://artifacts/tse-site/src/assets/case-nestle.png"
+type = "image"
+title = "Chocolate factory line case"
+
+[[generated]]
+id = "QU8xhT-npBJnrTzYu9-Br"
+uri = "file://artifacts/tse-site/src/assets/case-biolab.png"
+type = "image"
+title = "Pharma batch reactor case"
