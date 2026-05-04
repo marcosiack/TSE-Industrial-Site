@@ -134,11 +134,11 @@ export default function Home() {
   ];
 
   const sectors = [
-    { title: "Alimentos", img: sectorFoodImg, desc: "Clientes: Heineken, Unilever, Nestlé, Mondelez, Lesaffre" },
-    { title: "Farmacêutico", img: sectorPharmaImg, desc: "Clientes: Biolab, e outros grupos farmacêuticos nacionais" },
-    { title: "Cosméticos", img: sectorCosmeticsImg, desc: "Clientes: Unilever e indústrias de higiene e beleza" },
-    { title: "Agroindústria", img: sectorAgroImg, desc: "Clientes: Cargill, Bunge, ADM, Rousselot" },
-    { title: "Indústria Geral", img: sectorIndustryImg, desc: "Clientes: diversos setores industriais" }
+    { title: "Alimentos & Bebidas", img: sectorFoodImg, desc: "Ambev · Arcor · Bauducco · Bonduelle · Bunge · Cargill · Heineken · Heinz · Lesaffre · Mondelez · Nestlé · Rousselot · Unilever · Café Iguaçu · Natural One · Savoy · Dafruta Britvic" },
+    { title: "Farmacêutico", img: sectorPharmaImg, desc: "Biolab · Biolab Pet Nutrition · Brainfarma · Eurofarma · Fresenius · Hypera Pharma · Johnson & Johnson · Unither Farma · Pro Vida · Rich" },
+    { title: "Cosméticos & Higiene", img: sectorCosmeticsImg, desc: "L'Oreal · P&G · Unilever · Cosmed · Carta Fabril" },
+    { title: "Agroindústria", img: sectorAgroImg, desc: "ADM · Bunge · Cargill · Caramuru Alimentos · CJ Selecta · Corteva · FMC · FS Bioenergia · Ingredion · Kerry · Louis Dreyfus · Syngenta · Boa Safra Sementes · Terranuts" },
+    { title: "Indústria Geral", img: sectorIndustryImg, desc: "Air Liquide · Anglo American · Ball Can · Eaton · JBS · Lundin Mining · Novelis · Royal Canin · Saint-Gobain · Volvo · West Pharmaceutical · Grupo Moura · Ontex · Serra Verde Mineração" }
   ];
 
   const cases = [
@@ -650,11 +650,11 @@ export default function Home() {
               100% { transform: translateX(0); }
             }
             .animate-scroll {
-              animation: scroll 40s linear infinite;
+              animation: scroll 60s linear infinite;
               width: max-content;
             }
             .animate-scroll-reverse {
-              animation: scroll-reverse 40s linear infinite;
+              animation: scroll-reverse 60s linear infinite;
               width: max-content;
             }
             .client-name {
@@ -666,50 +666,146 @@ export default function Home() {
             .client-separator {
               color: #018812;
             }
+            .logo-item {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 0.75rem 1.5rem;
+              filter: grayscale(100%);
+              opacity: 0.5;
+              transition: filter 0.3s, opacity 0.3s;
+              height: 48px;
+            }
+            .logo-item:hover {
+              filter: grayscale(0%);
+              opacity: 1;
+            }
+            .logo-item img {
+              max-height: 32px;
+              max-width: 100px;
+              width: auto;
+              object-fit: contain;
+            }
           `}
         </style>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
           <h2 className="text-3xl md:text-5xl font-heading font-bold text-[#001E21] tracking-tight mb-4">Referências que validam nossa expertise.</h2>
           <p className="text-lg text-gray-500 font-light">Parceiros de longo prazo nas maiores operações industriais do Brasil.</p>
         </div>
-        
-        <div className="w-full overflow-hidden flex flex-col gap-12 relative">
+
+        {/* Logo grid — major brands */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+          <div className="flex flex-wrap justify-center items-center gap-2">
+            {[
+              { name: "Cargill", domain: "cargill.com" },
+              { name: "Heineken", domain: "heineken.com" },
+              { name: "Nestlé", domain: "nestle.com" },
+              { name: "Unilever", domain: "unilever.com" },
+              { name: "Ambev", domain: "ambev.com.br" },
+              { name: "Bunge", domain: "bunge.com" },
+              { name: "ADM", domain: "adm.com" },
+              { name: "JBS", domain: "jbs.com.br" },
+              { name: "Mondelez", domain: "mondelezinternational.com" },
+              { name: "P&G", domain: "pg.com" },
+              { name: "Johnson & Johnson", domain: "jnj.com" },
+              { name: "L'Oreal", domain: "loreal.com" },
+              { name: "Syngenta", domain: "syngenta.com" },
+              { name: "Corteva", domain: "corteva.com" },
+              { name: "DuPont", domain: "dupont.com" },
+              { name: "Eaton", domain: "eaton.com" },
+              { name: "Novelis", domain: "novelis.com" },
+              { name: "Saint-Gobain", domain: "saint-gobain.com" },
+              { name: "Ingredion", domain: "ingredion.com" },
+              { name: "Kerry", domain: "kerry.com" },
+              { name: "Royal Canin", domain: "royalcanin.com" },
+              { name: "Volvo", domain: "volvo.com" },
+              { name: "Fresenius", domain: "fresenius.com" },
+              { name: "Air Liquide", domain: "airliquide.com" },
+            ].map(({ name, domain }) => (
+              <div key={domain} className="logo-item" title={name}>
+                <img
+                  src={`https://logo.clearbit.com/${domain}`}
+                  alt={name}
+                  onError={(e) => {
+                    const el = e.currentTarget.parentElement;
+                    if (el) {
+                      el.innerHTML = `<span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;color:#001E21;white-space:nowrap;letter-spacing:0.05em">${name.toUpperCase()}</span>`;
+                    }
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Full client name ticker */}
+        <div className="w-full overflow-hidden flex flex-col gap-10 relative">
           <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white to-transparent z-10"></div>
           <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white to-transparent z-10"></div>
           
-          <div className="animate-scroll flex items-center text-2xl md:text-3xl">
-            {["Cargill", "Heineken", "Unilever", "Nestlé", "Bunge", "ADM do Brasil"].map((client, idx) => (
-              <span key={`line1-1-${idx}`} className="flex items-center">
+          <div className="animate-scroll flex items-center text-lg md:text-xl">
+            {["ADM", "AEROPORTO DE GOIÂNIA", "AGI", "AIR LIQUIDE", "AMBEV", "AMCOR", "ANGLO AMERICAN", "ARCOR", "BALL CAN", "BAUDUCCO", "BIOLAB", "BOA SAFRA SEMENTES", "BONDUELLE", "BRAINFARMA", "BUNGE", "CAFÉ IGUAÇU"].map((client, idx, arr) => (
+              <span key={`r1a-${idx}`} className="flex items-center">
                 <span className="client-name">{client}</span>
                 <span className="client-separator">·</span>
               </span>
             ))}
-            {["Cargill", "Heineken", "Unilever", "Nestlé", "Bunge", "ADM do Brasil"].map((client, idx) => (
-              <span key={`line1-2-${idx}`} className="flex items-center">
+            {["ADM", "AEROPORTO DE GOIÂNIA", "AGI", "AIR LIQUIDE", "AMBEV", "AMCOR", "ANGLO AMERICAN", "ARCOR", "BALL CAN", "BAUDUCCO", "BIOLAB", "BOA SAFRA SEMENTES", "BONDUELLE", "BRAINFARMA", "BUNGE", "CAFÉ IGUAÇU"].map((client, idx) => (
+              <span key={`r1b-${idx}`} className="flex items-center">
                 <span className="client-name">{client}</span>
-                {idx !== 5 && <span className="client-separator">·</span>}
+                <span className="client-separator">·</span>
               </span>
             ))}
           </div>
 
-          <div className="animate-scroll-reverse flex items-center text-2xl md:text-3xl">
-            {["Rousselot", "Biolab", "Lesaffre", "Mondelez", "Klabin", "BRF"].map((client, idx) => (
-              <span key={`line2-1-${idx}`} className="flex items-center">
+          <div className="animate-scroll-reverse flex items-center text-lg md:text-xl">
+            {["CARAMURU ALIMENTOS", "CARGILL", "CITROSUCO", "CJ SELECTA", "CORTEVA", "COSMED", "DAFRUTA BRITVIC", "DU PONT", "EATON", "EUROFARMA", "FMC", "FRESENIUS", "FS BIOENERGIA", "GRUPO MOURA", "HEINEKEN", "HEINZ"].map((client, idx) => (
+              <span key={`r2a-${idx}`} className="flex items-center">
                 <span className="client-name">{client}</span>
-                <span className="client-separator">|</span>
+                <span className="client-separator">·</span>
               </span>
             ))}
-            {["Rousselot", "Biolab", "Lesaffre", "Mondelez", "Klabin", "BRF"].map((client, idx) => (
-              <span key={`line2-2-${idx}`} className="flex items-center">
+            {["CARAMURU ALIMENTOS", "CARGILL", "CITROSUCO", "CJ SELECTA", "CORTEVA", "COSMED", "DAFRUTA BRITVIC", "DU PONT", "EATON", "EUROFARMA", "FMC", "FRESENIUS", "FS BIOENERGIA", "GRUPO MOURA", "HEINEKEN", "HEINZ"].map((client, idx) => (
+              <span key={`r2b-${idx}`} className="flex items-center">
                 <span className="client-name">{client}</span>
-                {idx !== 5 && <span className="client-separator">|</span>}
+                <span className="client-separator">·</span>
+              </span>
+            ))}
+          </div>
+
+          <div className="animate-scroll flex items-center text-lg md:text-xl">
+            {["HYPERA PHARMA", "INGREDION", "JBS", "JOHNSON & JOHNSON", "KERRY", "LESAFFRE", "LHOIST", "LOREAL", "LOUIS DREYFUS", "LUNDIN MINING", "MAYEKAWA", "MONDELEZ", "NESTLÉ", "NOVELIS", "ONTEX", "P&G"].map((client, idx) => (
+              <span key={`r3a-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                <span className="client-separator">·</span>
+              </span>
+            ))}
+            {["HYPERA PHARMA", "INGREDION", "JBS", "JOHNSON & JOHNSON", "KERRY", "LESAFFRE", "LHOIST", "LOREAL", "LOUIS DREYFUS", "LUNDIN MINING", "MAYEKAWA", "MONDELEZ", "NESTLÉ", "NOVELIS", "ONTEX", "P&G"].map((client, idx) => (
+              <span key={`r3b-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                <span className="client-separator">·</span>
+              </span>
+            ))}
+          </div>
+
+          <div className="animate-scroll-reverse flex items-center text-lg md:text-xl">
+            {["ROUSSELOT", "ROYAL CANIN", "SAINT-GOBAIN", "SÃO SALVADOR ALIMENTOS", "SERRA VERDE MINERAÇÃO", "SYNGENTA", "TERRANUTS", "UNILEVER", "UNITHER FARMA", "VOLVO", "WEST PHARMACEUTICAL", "NATURAL ONE", "SAVOY", "BIOLAB PET NUTRITION", "LATICINIOS TIROLEZ", "INGREDION"].map((client, idx) => (
+              <span key={`r4a-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                <span className="client-separator">·</span>
+              </span>
+            ))}
+            {["ROUSSELOT", "ROYAL CANIN", "SAINT-GOBAIN", "SÃO SALVADOR ALIMENTOS", "SERRA VERDE MINERAÇÃO", "SYNGENTA", "TERRANUTS", "UNILEVER", "UNITHER FARMA", "VOLVO", "WEST PHARMACEUTICAL", "NATURAL ONE", "SAVOY", "BIOLAB PET NUTRITION", "LATICINIOS TIROLEZ", "INGREDION"].map((client, idx) => (
+              <span key={`r4b-${idx}`} className="flex items-center">
+                <span className="client-name">{client}</span>
+                <span className="client-separator">·</span>
               </span>
             ))}
           </div>
         </div>
 
         <div className="text-center mt-16">
-          <p className="text-sm font-medium text-gray-500 uppercase tracking-widest">E outros 40+ clientes em setores de alimentos, farmacêutico, cosméticos e agroindústria.</p>
+          <p className="text-sm font-medium text-gray-500 uppercase tracking-widest">Mais de 80 clientes ativos em alimentos, farmacêutico, cosméticos, agroindústria e mineração.</p>
         </div>
       </section>
 
@@ -742,11 +838,15 @@ export default function Home() {
                 </p>
                 <div className="space-y-6">
                   <div>
-                    <h4 className="text-[10px] uppercase tracking-widest text-[#018812] font-bold mb-1">Matriz</h4>
-                    <p className="text-sm text-gray-300">São Paulo, SP<br/>Brasil</p>
+                    <h4 className="text-[10px] uppercase tracking-widest text-[#018812] font-bold mb-1">Sede</h4>
+                    <p className="text-sm text-gray-300">Goiânia, GO<br/>Brasil</p>
                   </div>
                   <div>
-                    <h4 className="text-[10px] uppercase tracking-widest text-[#018812] font-bold mb-1">Operações</h4>
+                    <h4 className="text-[10px] uppercase tracking-widest text-[#018812] font-bold mb-1">Filial</h4>
+                    <p className="text-sm text-gray-300">São Paulo, SP</p>
+                  </div>
+                  <div>
+                    <h4 className="text-[10px] uppercase tracking-widest text-[#018812] font-bold mb-1">Atuação</h4>
                     <p className="text-sm text-gray-300">Atendimento Nacional<br/>Equipes de Campo Especializadas</p>
                   </div>
                 </div>
